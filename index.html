@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zircle.co — Events & People</title>
+  <meta name="description" content="Zircle is a community for women who are ready to slow down, connect deeply, and grow — together.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#8B1A1A',
+              'red-light': '#A52929',
+              'red-soft': '#F5E6E6',
+              cream: '#FAF7F2',
+              beige: '#F3EDE4',
+              warm: '#E8DDD3',
+              dark: '#2D2422',
+              muted: '#7A6F68',
+              'warm-white': '#FFFDF9',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          fontSize: {
+            'display': ['clamp(2.5rem, 6vw, 5rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+            'heading': ['clamp(1.75rem, 3.5vw, 3rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+            'subheading': ['clamp(1.25rem, 2vw, 1.5rem)', { lineHeight: '1.4' }],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background-color: #FAF7F2; color: #2D2422; overflow-x: hidden; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #E8DDD3; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7A6F68; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Navbar */
+    .navbar {
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+    }
+    .navbar.scrolled {
+      background-color: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 20px rgba(45, 36, 34, 0.06);
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: #8B1A1A;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Button hover */
+    .btn-primary {
+      background-color: #8B1A1A;
+      color: #FFFDF9;
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      background-color: #A52929;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(139, 26, 26, 0.25);
+    }
+    .btn-secondary {
+      border: 1.5px solid #8B1A1A;
+      color: #8B1A1A;
+      transition: all 0.25s ease;
+    }
+    .btn-secondary:hover {
+      background-color: #8B1A1A;
+      color: #FFFDF9;
+      transform: translateY(-1px);
+    }
+
+    /* Card hover */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(45, 36, 34, 0.08);
+    }
+
+    /* Image placeholder */
+    .img-placeholder {
+      background: linear-gradient(135deg, #F3EDE4 0%, #E8DDD3 50%, #F5E6E6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Quote mark */
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: #8B1A1A;
+      opacity: 0.2;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Divider line */
+    .divider {
+      width: 60px;
+      height: 1.5px;
+      background-color: #8B1A1A;
+      opacity: 0.4;
+    }
+
+    /* Stats counter animation */
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- NAVBAR -->
+  <!-- ============================================ -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-20 py-5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-1">
+        <span class="font-serif text-2xl md:text-3xl font-bold text-brand-red tracking-tight">ZIRCLE</span>
+        <span class="text-[0.55rem] text-brand-red font-sans font-medium tracking-wider uppercase leading-tight hidden sm:block" style="align-self: flex-start; margin-top: 2px;">Events<br>&amp; People</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-muted">
+        <a href="#about" class="nav-link hover:text-brand-dark">About</a>
+        <a href="#experiences" class="nav-link hover:text-brand-dark">Experiences</a>
+        <a href="#community" class="nav-link hover:text-brand-dark">Community</a>
+        <a href="#journal" class="nav-link hover:text-brand-dark">Journal</a>
+        <a href="#collaborate" class="nav-link hover:text-brand-dark">Collaborate</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="#join" class="hidden md:inline-flex btn-primary px-5 py-2.5 rounded-lg text-sm font-medium">
+        Join the Community
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Open menu">
+        <span class="w-6 h-[1.5px] bg-brand-dark transition-all duration-300" id="bar1"></span>
+        <span class="w-6 h-[1.5px] bg-brand-dark transition-all duration-300" id="bar2"></span>
+        <span class="w-4 h-[1.5px] bg-brand-dark transition-all duration-300" id="bar3"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-brand-cream flex flex-col">
+    <div class="flex items-center justify-between px-6 py-5">
+      <span class="font-serif text-2xl font-bold text-brand-red tracking-tight">ZIRCLE</span>
+      <button id="closeMenu" class="p-2" aria-label="Close menu">
+        <svg class="w-6 h-6 text-brand-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="flex flex-col items-center justify-center flex-1 gap-8">
+      <a href="#about" class="mobile-nav-link font-serif text-3xl text-brand-dark hover:text-brand-red transition-colors">About</a>
+      <a href="#experiences" class="mobile-nav-link font-serif text-3xl text-brand-dark hover:text-brand-red transition-colors">Experiences</a>
+      <a href="#community" class="mobile-nav-link font-serif text-3xl text-brand-dark hover:text-brand-red transition-colors">Community</a>
+      <a href="#journal" class="mobile-nav-link font-serif text-3xl text-brand-dark hover:text-brand-red transition-colors">Journal</a>
+      <a href="#collaborate" class="mobile-nav-link font-serif text-3xl text-brand-dark hover:text-brand-red transition-colors">Collaborate</a>
+      <div class="mt-4">
+        <a href="#join" class="mobile-nav-link btn-primary px-8 py-3 rounded-lg text-base font-medium">Join the Community</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- HERO SECTION -->
+  <!-- ============================================ -->
+  <section id="hero" class="min-h-screen flex items-center relative overflow-hidden">
+    <!-- Background subtle pattern -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 1px 1px, #8B1A1A 1px, transparent 0); background-size: 40px 40px;"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full pt-32 pb-20 md:pt-40 md:pb-32">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Text -->
+        <div class="order-2 lg:order-1">
+          <div class="reveal">
+            <div class="divider mb-8"></div>
+            <h1 class="font-serif text-display text-brand-dark mb-6">
+              A space to breathe, belong, and begin again.
+            </h1>
+            <p class="text-lg md:text-xl text-brand-muted leading-relaxed mb-10 max-w-lg">
+              Zircle is a community for women who are ready to slow down, connect deeply, and grow — together.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#join" class="btn-primary px-7 py-3.5 rounded-lg text-sm font-medium inline-flex items-center gap-2">
+                Join the Community
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <a href="#experiences" class="btn-secondary px-7 py-3.5 rounded-lg text-sm font-medium">
+                Explore Events
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="order-1 lg:order-2 reveal reveal-delay-2">
+          <div class="img-placeholder rounded-2xl aspect-[4/5] lg:aspect-[3/4] relative overflow-hidden">
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-brand-muted/40">
+              <svg class="w-16 h-16 mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span class="text-sm font-medium">Editorial Photography</span>
+            </div>
+            <!-- Decorative element -->
+            <div class="absolute -bottom-6 -left-6 w-24 h-24 border-2 border-brand-red/10 rounded-full"></div>
+            <div class="absolute -top-4 -right-4 w-16 h-16 bg-brand-red-soft rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hidden lg:flex justify-center mt-16 reveal reveal-delay-3">
+        <div class="flex flex-col items-center gap-2 text-brand-muted">
+          <span class="text-xs tracking-widest uppercase">Scroll</span>
+          <div class="w-[1px] h-8 bg-brand-muted/30 relative overflow-hidden">
+            <div class="w-full h-3 bg-brand-red/40 absolute animate-bounce"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- BRAND INTRO -->
+  <!-- ============================================ -->
+  <section id="about" class="py-24 md:py-36 bg-brand-warm-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <!-- Image -->
+        <div class="reveal">
+          <div class="img-placeholder rounded-2xl aspect-[4/3] relative overflow-hidden">
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-brand-muted/40">
+              <svg class="w-12 h-12 mb-2 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="text-xs">Community Moment</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal reveal-delay-1">
+          <span class="text-xs tracking-[0.2em] uppercase text-brand-red font-medium mb-4 block">Events & People</span>
+          <h2 class="font-serif text-heading text-brand-dark mb-6">
+            We create gatherings that matter.
+          </h2>
+          <p class="text-brand-muted leading-relaxed mb-6 text-base md:text-lg">
+            Spaces where conversations go deeper, connections feel real, and you're reminded that you don't have to figure it all out alone.
+          </p>
+          <p class="text-brand-muted leading-relaxed text-base md:text-lg">
+            Zircle began with a quiet question: <em class="font-serif text-brand-dark italic">"What if women had a space where they didn't have to perform?"</em> — A space without pressure. Without pretense. Just warmth, honesty, and genuine human connection.
+          </p>
+          <div class="divider mt-8"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- WHY ZIRCLE EXISTS -->
+  <!-- ============================================ -->
+  <section class="py-24 md:py-36 bg-brand-cream relative overflow-hidden">
+    <!-- Background decoration -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-brand-red-soft rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/3"></div>
+
+    <div class="max-w-4xl mx-auto px-6 md:px-12 lg:px-20 text-center relative z-10">
+      <div class="reveal">
+        <span class="text-xs tracking-[0.2em] uppercase text-brand-red font-medium mb-6 block">Why We Exist</span>
+        <h2 class="font-serif text-heading text-brand-dark mb-8">
+          Because you deserve more than just keeping up.
+        </h2>
+        <p class="text-brand-muted leading-relaxed text-base md:text-lg max-w-2xl mx-auto mb-8">
+          We live in a world that celebrates the grind — but rarely asks how we're actually doing. Zircle was born from a simple belief: that women need spaces where they can be honest about their exhaustion, gentle with their healing, and intentional about their growth.
+        </p>
+        <p class="text-brand-muted leading-relaxed text-base md:text-lg max-w-2xl mx-auto">
+          Not another productivity hack. Not another networking event. Just real people, real conversations, and real rest.
+        </p>
+      </div>
+
+      <!-- Values -->
+      <div class="grid sm:grid-cols-3 gap-8 mt-16">
+        <div class="reveal reveal-delay-1">
+          <div class="w-12 h-12 rounded-full bg-brand-red-soft flex items-center justify-center mx-auto mb-4">
+            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-brand-dark mb-2">Honest Healing</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Recovery isn't linear. We hold space for the messy, beautiful process of becoming whole again.</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="w-12 h-12 rounded-full bg-brand-red-soft flex items-center justify-center mx-auto mb-4">
+            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-brand-dark mb-2">Real Connection</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Beyond surface-level networking. We build relationships that hold weight and meaning.</p>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <div class="w-12 h-12 rounded-full bg-brand-red-soft flex items-center justify-center mx-auto mb-4">
+            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-brand-dark mb-2">Gentle Growth</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Growth doesn't have to be loud. Sometimes the most powerful shifts happen in quiet, held spaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- WHAT WE OFFER -->
+  <!-- ============================================ -->
+  <section class="py-24 md:py-36 bg-brand-warm-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div class="text-center mb-16 reveal">
+        <span class="text-xs tracking-[0.2em] uppercase text-brand-red font-medium mb-4 block">What We Create</span>
+        <h2 class="font-serif text-heading text-brand-dark">What we create together</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="card-hover bg-brand-cream rounded-xl p-8 reveal reveal-delay-1">
+          <div class="w-14 h-14 rounded-xl bg-brand-red-soft flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-brand-dark mb-3">Intimate Gatherings</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Small, curated events where you can actually be heard. Limited seats, unlimited depth.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-hover bg-brand-cream rounded-xl p-8 reveal reveal-delay-2">
+          <div class="w-14 h-14 rounded-xl bg-brand-red-soft flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-brand-dark mb-3">Healing Workshops</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Guided experiences for your mind, body, and spirit. Facilitated by practitioners who care.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-hover bg-brand-cream rounded-xl p-8 reveal reveal-delay-3">
+          <div class="w-14 h-14 rounded-xl bg-brand-red-soft flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-brand-dark mb-3">Community Circles</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Regular spaces to share, listen, and simply be. No agenda. Just presence.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-hover bg-brand-cream rounded-xl p-8 reveal reveal-delay-4">
+          <div class="w-14 h-14 rounded-xl bg-brand-red-soft flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-brand-dark mb-3">Curated Experiences</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Thoughtfully designed moments that nourish and inspire. From retreats to creative sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- UPCOMING EXPERIENCES -->
+  <!-- ============================================ -->
+  <section id="experiences" class="py-24 md:py-36 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-14 gap-4">
+        <div class="reveal">
+          <span class="text-xs tracking-[0.2em] uppercase text-brand-red font-medium mb-4 block">Coming Up</span>
+          <h2 class="font-serif text-heading text-brand-dark">Upcoming Experiences</h2>
+          <p class="text-brand-muted mt-3 max-w-md">Each gathering is designed to help you feel something real.</p>
+        </div>
+        <div class="reveal">
+          <a href="#" class="btn-secondary px-6 py-2.5 rounded-lg text-sm font-medium inline-flex items-center gap-2">
+            See All Events
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Event 1 -->
+        <div class="card-hover bg-brand-warm-white rounded-xl overflow-hidden reveal reveal-delay-1">
+          <div class="img-placeholder aspect-[3/2] relative">
+            <div class="absolute top-4 left-4 bg-brand-warm-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg">
+              <span class="text-xs font-medium text-brand-red">APR 12</span>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center text-brand-muted/30">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-brand-muted uppercase tracking-wider">Workshop</span>
+            <h3 class="font-serif text-xl text-brand-dark mt-2 mb-3">The Art of Doing Nothing</h3>
+            <p class="text-sm text-brand-muted leading-relaxed mb-4">A half-day workshop on reclaiming rest as a radical act. Journaling, breathwork, and honest conversation.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-brand-muted">Jakarta · 20 seats</span>
+              <a href="#" class="text-sm text-brand-red font-medium hover:underline">Reserve →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="card-hover bg-brand-warm-white rounded-xl overflow-hidden reveal reveal-delay-2">
+          <div class="img-placeholder aspect-[3/2] relative">
+            <div class="absolute top-4 left-4 bg-brand-warm-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg">
+              <span class="text-xs font-medium text-brand-red">APR 26</span>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center text-brand-muted/30">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-brand-muted uppercase tracking-wider">Gathering</span>
+            <h3 class="font-serif text-xl text-brand-dark mt-2 mb-3">Letters to My Younger Self</h3>
+            <p class="text-sm text-brand-muted leading-relaxed mb-4">An evening of storytelling and connection. Write a letter, share a story, find your people.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-brand-muted">Jakarta · 30 seats</span>
+              <a href="#" class="text-sm text-brand-red font-medium hover:underline">Reserve →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="card-hover bg-brand-warm-white rounded-xl overflow-hidden reveal reveal-delay-3">
+          <div class="img-placeholder aspect-[3/2] relative">
+            <div class="absolute top-4 left-4 bg-brand-warm-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg">
+              <span class="text-xs font-medium text-brand-red">MAY 10</span>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center text-brand-muted/30">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-brand-muted uppercase tracking-wider">Retreat</span>
+            <h3 class="font-serif text-xl text-brand-dark mt-2 mb-3">Weekend of Slowness</h3>
+            <p class="text-sm text-brand-muted leading-relaxed mb-4">Two days of intentional living. Morning walks, evening circles, and the permission to simply exist.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-brand-muted">Bandung · 15 seats</span>
+              <a href="#" class="text-sm text-brand-red font-medium hover:underline">Reserve →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- COMMUNITY / STATS -->
+  <!-- ============================================ -->
+  <section id="community" class="py-24 md:py-36 bg-brand-dark text-brand-warm-white relative overflow-hidden">
+    <!-- Decorative circles -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white/5 rounded-full"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-white/5 rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <span class="text-xs tracking-[0.2em] uppercase text-brand-red-soft font-medium mb-4 block">Our Community</span>
+        <h2 class="font-serif text-heading text-brand-warm-white mb-6">You're not alone in this.</h2>
+        <p class="text-white/60 max-w-xl mx-auto leading-relaxed">
+          Over 500 women have walked through our doors — and stayed. Not because we asked them to, but because they found something here they'd been looking for.
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+        <div class="text-center reveal reveal-delay-1">
+          <div class="stat-number text-5xl md:text-6xl text-brand-warm-white mb-2">500+</div>
+          <p class="text-white/50 text-sm">Women in the circle</p>
+        </div>
+        <div class="text-center reveal reveal-delay-2">
+          <div class="stat-number text-5xl md:text-6xl text-brand-warm-white mb-2">40+</div>
+          <p class="text-white/50 text-sm">Events held</p>
+        </div>
+        <div class="text-center reveal reveal-delay-3">
+          <div class="stat-number text-5xl md:text-6xl text-brand-warm-white mb-2">12</div>
+          <p class="text-white/50 text-sm">Cities reached</p>
+        </div>
+        <div class="text-center reveal reveal-delay-4">
+          <div class="stat-number text-5xl md:text-6xl text-brand-warm-white mb-2">∞</div>
+          <p class="text-white/50 text-sm">Stories shared</p>
+        </div>
+      </div>
+
+      <!-- Community Photo Grid -->
+      <div class="grid grid-cols-4 gap-3 mt-16 reveal">
+        <div class="img-placeholder rounded-lg aspect-square opacity-60" style="background: linear-gradient(135deg, rgba(139,26,26,0.3), rgba(232,221,211,0.2));"></div>
+        <div class="img-placeholder rounded-lg aspect-square opacity-60 mt-6" style="background: linear-gradient(135deg, rgba(232,221,211,0.3), rgba(139,26,26,0.2));"></div>
+        <div class="img-placeholder rounded-lg aspect-square opacity-60" style="background: linear-gradient(135deg, rgba(245,230,230,0.3), rgba(232,221,211,0.2));"></div>
+        <div class="img-placeholder rounded-lg aspect-square opacity-60 mt-6" style="background: linear-gradient(135deg, rgba(139,26,26,0.2), rgba(245,230,230,0.3));"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- TESTIMONIALS -->
+  <!-- ============================================ -->
+  <section class="py-24 md:py-36 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div class="text-center mb-16 reveal">
+        <span class="text-xs tracking-[0.2em] uppercase text-brand-red font-medium mb-4 block">Voices</span>
+        <h2 class="font-serif text-heading text-brand-dark">Stories from the circle</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="card-hover bg-brand-warm-white rounded-xl p-8 reveal reveal-delay-1">
+          <div class="quote-mark mb-2">"</div>
+          <p class="text-brand-dark leading-relaxed mb-6 -mt-6">
+            I came expecting a workshop. I left feeling like I finally had permission to rest. That one evening changed how I see self-care.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-warm flex items-center justify-center">
+              <span class="font-serif text-sm text-brand-red font-semibold">A</span>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-brand-dark">Anisa</p>
+              <p class="text-xs text-brand-muted">27, Jakarta</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="card-hover bg-brand-warm-white rounded-xl p-8 reveal reveal-delay-2">
+          <div class="quote-mark mb-2">"</div>
+          <p class="text-brand-dark leading-relaxed mb-6 -mt-6">
+            Zircle gave me friends who actually ask how I'm doing — and wait for the real answer. I didn't know I needed this kind of space until I found it.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-warm flex items-center justify-center">
+              <span class="font-serif text-sm text-brand-red font-semibold">D</span>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-brand-dark">Dina</p>
+              <p class="text-xs text-brand-muted">31, Bandung</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="card-hover bg-brand-warm-white rounded-xl p-8 reveal reveal-delay-3">
+          <div class="quote-mark mb-2">"</div>
+          <p class="text-brand-dark leading-relaxed mb-6 -mt-6">
+            For the first time in years, I didn't feel like I had to perform. I could just... be. And that was enough. More than enough.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-warm flex items-center justify-center">
+              <span class="font-serif text-sm text-brand-red font-semibold">R</span>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-brand-dark">Rara</p>
+              <p class="text-xs text-brand-muted">24, Surabaya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- JOURNAL -->
+  <!-- ============================================ -->
+  <section id="journal" class="py-24 md:py-36 bg-brand-warm-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-14 gap-4">
+        <div class="reveal">
+          <span class="text-xs tracking-[0.2em] uppercase text-brand-red font-medium mb-4 block">The Journal</span>
+          <h2 class="font-serif text-heading text-brand-dark">From the Journal</h2>
+          <p class="text-brand-muted mt-3 max-w-md">Honest words on rest, growth, and everything in between.</p>
+        </div>
+        <div class="reveal">
+          <a href="#" class="btn-secondary px-6 py-2.5 rounded-lg text-sm font-medium inline-flex items-center gap-2">
+            Read the Journal
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Article 1 -->
+        <article class="card-hover group reveal reveal-delay-1">
+          <div class="img-placeholder rounded-xl aspect-[3/2] mb-5 overflow-hidden relative">
+            <div class="absolute inset-0 flex items-center justify-center text-brand-muted/30">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <span class="text-xs text-brand-muted uppercase tracking-wider">Essay</span>
+          <h3 class="font-serif text-xl text-brand-dark mt-2 mb-2 group-hover:text-brand-red transition-colors">
+            <a href="#">On the Courage of Resting</a>
+          </h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Why doing nothing might be the bravest thing you do this year.</p>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="card-hover group reveal reveal-delay-2">
+          <div class="img-placeholder rounded-xl aspect-[3/2] mb-5 overflow-hidden relative">
+            <div class="absolute inset-0 flex items-center justify-center text-brand-muted/30">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <span class="text-xs text-brand-muted uppercase tracking-wider">Conversation</span>
+          <h3 class="font-serif text-xl text-brand-dark mt-2 mb-2 group-hover:text-brand-red transition-colors">
+            <a href="#">Burnout Is Not a Badge of Honor</a>
+          </h3>
+          <p class="text-sm text-brand-muted leading-relaxed">A conversation about what happens when we stop wearing our exhaustion like a trophy.</p>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="card-hover group reveal reveal-delay-3">
+          <div class="img-placeholder rounded-xl aspect-[3/2] mb-5 overflow-hidden relative">
+            <div class="absolute inset-0 flex items-center justify-center text-brand-muted/30">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <span class="text-xs text-brand-muted uppercase tracking-wider">Reflection</span>
+          <h3 class="font-serif text-xl text-brand-dark mt-2 mb-2 group-hover:text-brand-red transition-colors">
+            <a href="#">The Women Who Held Space for Me</a>
+          </h3>
+          <p class="text-sm text-brand-muted leading-relaxed">On female friendship, vulnerability, and the quiet revolution of being truly seen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- COLLABORATE -->
+  <!-- ============================================ -->
+  <section id="collaborate" class="py-24 md:py-36 bg-brand-beige">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <span class="text-xs tracking-[0.2em] uppercase text-brand-red font-medium mb-4 block">Collaborate</span>
+          <h2 class="font-serif text-heading text-brand-dark mb-6">Let's create something meaningful together.</h2>
+          <p class="text-brand-muted leading-relaxed mb-6">
+            We believe the best experiences are co-created. Whether you're a brand aligned with our values, a facilitator with a story to share, or an organization that wants to support women's wellness — we'd love to hear from you.
+          </p>
+          <div class="space-y-4 mb-8">
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-red-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <p class="text-sm text-brand-dark">Brand partnerships & sponsorships</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-red-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <p class="text-sm text-brand-dark">Speaker & facilitator opportunities</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-red-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <p class="text-sm text-brand-dark">Community event collaborations</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-brand-red-soft flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3 h-3 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <p class="text-sm text-brand-dark">Venue & space partnerships</p>
+            </div>
+          </div>
+          <a href="mailto:hello@zircle.co" class="btn-primary px-7 py-3.5 rounded-lg text-sm font-medium inline-flex items-center gap-2">
+            Get in Touch
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <div class="img-placeholder rounded-2xl aspect-square relative overflow-hidden">
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-brand-muted/40">
+              <svg class="w-12 h-12 mb-2 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span class="text-xs">Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- CTA / JOIN -->
+  <!-- ============================================ -->
+  <section id="join" class="py-24 md:py-36 bg-brand-red relative overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="absolute top-0 left-0 w-72 h-72 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+
+    <div class="max-w-3xl mx-auto px-6 md:px-12 lg:px-20 text-center relative z-10">
+      <div class="reveal">
+        <h2 class="font-serif text-display text-brand-warm-white mb-6">
+          Ready to find your circle?
+        </h2>
+        <p class="text-white/70 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+          Join a community that believes in rest as much as growth. A space where you don't have to earn your place — you already belong.
+        </p>
+
+        <!-- Email signup -->
+        <div class="max-w-md mx-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="email"
+              placeholder="Your email address"
+              class="flex-1 px-5 py-3.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 text-sm focus:outline-none focus:border-white/50 focus:bg-white/15 transition-colors"
+            >
+            <button class="px-7 py-3.5 rounded-lg bg-brand-warm-white text-brand-red text-sm font-medium hover:bg-white transition-colors flex-shrink-0">
+              Join Us
+            </button>
+          </div>
+          <p class="text-white/40 text-xs mt-4">No spam. Just meaningful updates, event invites, and community love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================ -->
+  <footer class="bg-brand-dark text-white/60 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div class="grid md:grid-cols-4 gap-12 md:gap-8 mb-16">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <a href="#" class="flex items-center gap-1 mb-4">
+            <span class="font-serif text-2xl font-bold text-brand-warm-white tracking-tight">ZIRCLE</span>
+            <span class="text-[0.5rem] text-white/40 font-sans font-medium tracking-wider uppercase leading-tight" style="align-self: flex-start; margin-top: 2px;">Events<br>&amp; People</span>
+          </a>
+          <p class="text-sm leading-relaxed mb-6">Rest is not the opposite of growth. It's the foundation.</p>
+          <!-- Social -->
+          <div class="flex gap-4">
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white transition-colors" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white transition-colors" aria-label="TikTok">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13a8.28 8.28 0 005.58 2.17V11.7a4.83 4.83 0 01-3.77-1.24V6.69h3.77z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white transition-colors" aria-label="Twitter">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="text-brand-warm-white text-sm font-medium mb-4">Navigate</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#about" class="hover:text-brand-warm-white transition-colors">About</a></li>
+            <li><a href="#experiences" class="hover:text-brand-warm-white transition-colors">Experiences</a></li>
+            <li><a href="#community" class="hover:text-brand-warm-white transition-colors">Community</a></li>
+            <li><a href="#journal" class="hover:text-brand-warm-white transition-colors">Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-brand-warm-white text-sm font-medium mb-4">Engage</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#join" class="hover:text-brand-warm-white transition-colors">Join Community</a></li>
+            <li><a href="#collaborate" class="hover:text-brand-warm-white transition-colors">Collaborate</a></li>
+            <li><a href="#" class="hover:text-brand-warm-white transition-colors">Newsletter</a></li>
+            <li><a href="#" class="hover:text-brand-warm-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-brand-warm-white text-sm font-medium mb-4">Contact</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="mailto:hello@zircle.co" class="hover:text-brand-warm-white transition-colors">hello@zircle.co</a></li>
+            <li><span>Jakarta, Indonesia</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-white/30">&copy; 2026 Zircle.co — Events & People. All rights reserved.</p>
+        <div class="flex gap-6 text-xs text-white/30">
+          <a href="#" class="hover:text-white/60 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white/60 transition-colors">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================ -->
+  <script>
+    // ---- Navbar scroll behavior ----
+    const navbar = document.querySelector('.navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    function handleScroll() {
+      // Navbar background
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Active nav link
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // ---- Mobile menu ----
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ---- Reveal on scroll ----
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ---- Smooth scroll for anchor links ----
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          const offset = 80;
+          const position = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: position, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
